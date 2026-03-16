@@ -16,7 +16,21 @@ En este ejercicio debes crear un DataFrame agrupando información sobre **pelíc
 """)
 
 st.subheader("Tu resultado:")
-# ESTUDIANTE: Escribe tu código a continuación
+# ESTUDIANTE: 
+
+titulos = pd.Series(["Inception", "Titanic", "Avatar", "The Dark Knight"])
+directores = pd.Series(["Christopher Nolan", "James Cameron", "James Cameron", "Christopher Nolan"])
+años = pd.Series([2010, 1997, 2009, 2008])
+
+
+df_peliculas = pd.DataFrame({
+    "Título": titulos,
+    "Director": directores,
+    "Año de Estreno": años
+})
+
+
+st.dataframe(df_peliculas)
 
 
 # st.dataframe(...)

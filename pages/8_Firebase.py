@@ -20,5 +20,37 @@ st.markdown("Escribe en la parte de abajo el código que usarías para lograr el
 
 # ESTUDIANTE: Escribe tu código a continuación
 
+codigo_firebase = """
+import firebase_admin
+from firebase_admin import credentials, firestore
+import pandas as pd
 
+# Cargar credenciales del servicio
+cred = credentials.Certificate("llave_secreta.json")
 
+# Inicializar la aplicación Firebase
+firebase_admin.initialize_app(cred)
+
+# Obtener cliente de Firestore
+db = firestore.client()
+
+# Acceder a la colección 'vehiculos'
+coleccion = db.collection("vehiculos")
+
+# Obtener todos los documentos de la colección
+docs = coleccion.stream()
+
+# Convertir documentos a lista de diccionarios
+lista_vehiculos = []
+for doc in docs:
+    datos = doc.to_dict()
+    lista_vehiculos.append(datos)
+
+# Convertir lista a DataFrame
+df_firebase = pd.DataFrame(lista_vehiculos)
+
+# Mostrar primeras filas
+print(df_firebase.head())
+"""
+
+st.code(codigo_firebase, language="python")

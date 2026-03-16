@@ -20,5 +20,20 @@ st.subheader("Tu resultado:")
 # ESTUDIANTE: Escribe tu código a continuación
 # Recuerda usar la librería requests que ya está importada arriba
 
+url = "https://pokeapi.co/api/v2/pokemon?limit=10"
+
+try:
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        data = response.json()              # Convertir respuesta a JSON
+        pokemon_lista = data["results"]     # Extraer lista de Pokémon
+        df_pokemon = pd.DataFrame(pokemon_lista)  # Convertir a DataFrame
+        st.dataframe(df_pokemon)
+    else:
+        st.error("La petición a la API no fue exitosa.")
+
+except Exception as e:
+    st.error("Ocurrió un error al conectar con la API.")
 
 # st.dataframe(...)

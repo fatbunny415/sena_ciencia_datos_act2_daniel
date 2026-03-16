@@ -19,5 +19,27 @@ st.markdown("Si no tienes la conexión real, escribe tu código usando `st.code(
 
 # ESTUDIANTE: Escribe tu código (o tu st.code teórico) a continuación
 
+codigo_mongo = """
+from pymongo import MongoClient
+import pandas as pd
 
+# Conexión al clúster de MongoDB Atlas
+client = MongoClient("mongodb+srv://usuario:password@cluster.mongodb.net/")
 
+# Acceder a la base de datos
+db = client["Veterinaria"]
+
+# Acceder a la colección
+coleccion = db["mascotas"]
+
+# Obtener todos los documentos de la colección
+documentos = list(coleccion.find())
+
+# Convertir los documentos a DataFrame
+df_mongo = pd.DataFrame(documentos)
+
+# Mostrar las primeras filas
+print(df_mongo.head())
+"""
+
+st.code(codigo_mongo, language="python")

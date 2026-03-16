@@ -15,7 +15,23 @@ En este ejercicio debes crear un DataFrame partiendo de una **lista de listas** 
 """)
 
 st.subheader("Tu resultado:")
-# ESTUDIANTE: Escribe tu código a continuación
+# ESTUDIANTE: 
+
+productos = [
+    ["Laptop", "Computadores", 3500, 10],
+    ["Mouse", "Accesorios", 50, 100],
+    ["Teclado", "Accesorios", 120, 60],
+    ["Monitor", "Pantallas", 900, 25]
+]
+
+
+df_inventario = pd.DataFrame(
+    productos,
+    columns=["Producto", "Categoría", "Precio", "Cantidad en stock"]
+)
+
+
+st.dataframe(df_inventario)
 
 
 # st.dataframe(...)

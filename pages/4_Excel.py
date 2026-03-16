@@ -18,5 +18,12 @@ st.info("💡 Nota: Asegúrate de tener el archivo Excel en la misma ruta antes 
 st.subheader("Tu resultado:")
 # ESTUDIANTE: Escribe tu código a continuación
 
+try:
+    df_excel = pd.read_excel("reporte_financiero.xlsx")
+    st.dataframe(df_excel)
+except FileNotFoundError:
+    st.error("El archivo 'reporte_financiero.xlsx' no se encontró en la carpeta del proyecto.")
+except Exception as e:
+    st.error("Ocurrió un problema al leer el archivo Excel. Verifica que tengas instalada la librería openpyxl.")
 
 # st.dataframe(...)
